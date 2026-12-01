@@ -23,6 +23,7 @@ Spur **A** oben, drei Effekt-Spuren **FX1–FX3** in der Mitte, Spur **B** unten
 - **Rückgängig ↶ / Wiederholen ↷** (links in der Transport-Leiste, am Computer auch Strg/Cmd+Z): jede Änderung lässt sich zurücknehmen – bis zu 100 Schritte.
 - **Lautstärke in den Spuren:** In A und B liegt eine weiße Lautstärke-Linie mit Griff. Hoch/runter = lauter/leiser, seitlich = wie lang A ausblendet bzw. B einblendet.
 - **Zusatzspuren C und D:** „+ Spur“ oben in den Spuren lädt einen weiteren Song oder ein Video. Die Spur lässt sich frei unter A oder B schieben, an beiden Kanten kürzen, im Reiter Lautstärke lauter/leiser machen und weich ein- und ausblenden („unter A“ / „unter B“ legt sie direkt passend hin, ✕ entfernt sie).
+- **Tempo jeder Spur (Reiter „Spuren“):** A, B, C und D einzeln schneller/langsamer (− / +, gedrückt halten für schnell, 50–200 %), „= A“ / „= B“ gleicht das Tempo automatisch an, ↺ zurück auf Original. Tempo ändert auch die Tonhöhe (wie am Plattenspieler).
 - **Ansicht:** startet mit „Alles“ (beide Spuren komplett), + / − zoomt zum Übergang, ⤢ zeigt wieder alles.
 - **Einrasten:** Aus (ganz frei, auf Zehntelsekunden), Schlag oder Takt. **Zoom** − / + für feine Änderungen.
 - Kein Mindestabstand mehr – auch „Von“/„Bis“ in den Decks lassen sich beliebig kürzen.

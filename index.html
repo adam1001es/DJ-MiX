@@ -59,7 +59,14 @@ button{font-family:inherit}
 .fx{min-width:max-content;height:36px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 12.5px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
 .fx[aria-pressed=true]{background:var(--key);border-color:var(--key);color:#12131a;box-shadow:0 0 14px #ffd23f40}
 .fx:disabled{opacity:.4;cursor:default}
-.vol{display:grid;gap:6px}.vol[hidden]{display:none}
+.vol{display:grid;gap:8px}
+.vrow{border-bottom:1px solid var(--line);padding-bottom:8px}
+.vg{display:inline-flex;align-items:center;gap:5px;flex:none}
+.tb{width:42px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:800 20px Archivo,sans-serif;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tb:active{background:var(--key);color:#12131a}
+.spv{min-width:56px;text-align:center;font:800 15px Archivo,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.spv.on{color:var(--key)}
+.vol .chip{min-height:36px;padding:0 11px;font-size:13px}.vol[hidden]{display:none}
 .vrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .vrow b{width:22px;font-size:13px}.vrow .va{color:var(--a)}.vrow .vb{color:var(--b)}.vrow .vf{color:var(--key)}
 .vrow input[type=range]{flex:1 1 140px;max-width:260px;height:30px;accent-color:var(--key)}
@@ -99,7 +106,7 @@ button:focus-visible,input:focus-visible,.load:focus-within,a:focus-visible{outl
    <button class="tab" data-tab="T" aria-selected="false">Beats<span id="nT"></span></button>
    <button class="tab" data-tab="A" aria-selected="false">Ende A<span id="nA"></span></button>
    <button class="tab" data-tab="B" aria-selected="false">Anfang B<span id="nB"></span></button>
-   <button class="tab" data-tab="V" aria-selected="false">Lautstärke</button>
+   <button class="tab" data-tab="V" aria-selected="false">Spuren</button>
    <span class="opt" data-for="XAB">Länge<span id="elen"></span></span>
    <span class="opt" data-for="S" hidden><span id="ssrc"></span><span id="slen"></span></span>
    <span class="opt" data-for="T" hidden><span id="btt"></span><span id="btl"></span><span id="bto"></span></span>
@@ -588,7 +595,7 @@ function drawTL(){
     g.fillStyle='#ffffff07';g.fillRect(0,y,W,h);g.fillStyle=c;g.globalAlpha=.18;g.fillRect(x1,y,x2-x1,h);g.globalAlpha=1;
     for(let x=Math.max(0,x1);x<Math.min(W,x2);x+=step){const so=Lr.off+(T(x)-Lr.at),hh=Math.max(dpr,pk(Lr.buf,so,so+dt)/gl*(h/2-2*dpr)*Math.min(1.2,Lr.vol));g.fillStyle=c;g.fillRect(x,m-hh,step-dpr*.5,2*hh)}
     const on=ED&&ED.lay===Lr.id;g.strokeStyle=on?'#fff':c;g.lineWidth=(on?2:1)*dpr;g.strokeRect(x1,y,x2-x1,h);g.fillStyle=c;g.fillRect(x1,y,4*dpr,h);g.fillRect(x2-4*dpr,y,4*dpr,h);
-    g.fillStyle='#fff';g.font=`700 ${fs}px Archivo,sans-serif`;g.fillText(Lr.id,4*dpr,y+fs+1*dpr);g.font=`600 ${10*dpr}px Archivo,sans-serif`;const nm=Lr.name.slice(0,24);if(x2-x1>g.measureText(nm).width+14*dpr){g.fillStyle='#fff';g.fillText(nm,Math.max(x1,0)+8*dpr,y+fs+1*dpr)}g.font=`600 ${fs}px Archivo,sans-serif`});
+    g.fillStyle='#fff';g.font=`700 ${fs}px Archivo,sans-serif`;g.fillText(Lr.id+((Lr.sp||1)!==1?' '+Math.round(Lr.sp*100)+'%':''),4*dpr,y+fs+1*dpr);g.font=`600 ${10*dpr}px Archivo,sans-serif`;const nm=Lr.name.slice(0,24);if(x2-x1>g.measureText(nm).width+14*dpr){g.fillStyle='#fff';g.fillText(nm,Math.max(x1,0)+8*dpr,y+fs+1*dpr)}g.font=`600 ${fs}px Archivo,sans-serif`});
   /* Griffe */
   {const lvY=(y,h,v)=>y+h-Math.min(1.5,v)/1.5*h,ya0=yA+2*dpr,ha=hA-7*dpr,yb0=yB+5*dpr,hb=hB-8*dpr,fA=Math.max(.001,FADE.a),xa=X(-FADE.a),xb=X(G+FADE.b);
    g.strokeStyle='#ffffffd0';g.lineWidth=1.5*dpr;g.beginPath();g.moveTo(0,lvY(ya0,ha,VOL.a));g.lineTo(xa,lvY(ya0,ha,VOL.a));g.lineTo(X(0),lvY(ya0,ha,0));g.stroke();
@@ -598,7 +605,7 @@ function drawTL(){
   const grip=(x,y,h,on)=>{g.fillStyle=on?'#fff':Y;g.fillRect(x-1.5*dpr,y,3*dpr,h);g.beginPath();g.roundRect?g.roundRect(x-7*dpr,y+h/2-14*dpr,14*dpr,28*dpr,5*dpr):g.rect(x-7*dpr,y+h/2-14*dpr,14*dpr,28*dpr);g.fill();g.fillStyle='#12131a';for(const d of [-4,0,4])g.fillRect(x-3*dpr,y+h/2+d*dpr-.5*dpr,6*dpr,dpr)};
   grip(X(0),yA,hA-3*dpr,ED&&ED.mode==='trimA');grip(X(G),yB+3*dpr,hB-3*dpr,ED&&(ED.mode==='trimB'||ED.mode==='moveB'));
   /* Beschriftung */
-  g.fillStyle='#fff';g.font=`700 ${fs}px Archivo,sans-serif`;g.fillText('A',4*dpr,yA+fs+2*dpr);g.fillText('B',4*dpr,yB+fs+5*dpr);
+  g.fillStyle='#fff';g.font=`700 ${fs}px Archivo,sans-serif`;{const lb=(n,d)=>n+((d.sp||1)!==1?' '+Math.round(d.sp*100)+'%':'');g.fillText(lb('A',A),4*dpr,yA+fs+2*dpr);g.fillText(lb('B',B),4*dpr,yB+fs+5*dpr)}
   g.font=`600 ${fs}px Archivo,sans-serif`;g.fillStyle='#d6d9f5';
   const ta=`A endet ${fmt1(p.aEnd)}`,tb=`B ab ${fmt1(p.bStart)}`,gp=G>=0?`Lücke ${G.toFixed(1).replace('.',',')} s`:`Überlappung ${(-G).toFixed(1).replace('.',',')} s`;
   const wa=g.measureText(ta).width,wb=g.measureText(tb).width,wg=g.measureText(gp).width;let xa=Math.max(2*dpr,Math.min(X(0)-wa-6*dpr,W-wa-wb-14*dpr)),xb=Math.min(W-wb-2*dpr,Math.max(X(G)+6*dpr,xa+wa+8*dpr));
@@ -613,7 +620,7 @@ async function load(d,f){
   await tick();
   try{const ab=await f.arrayBuffer();
     const buf=await new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)});
-    const bpm=detect(buf),[a0,b0]=audible(buf);Object.assign(d,{buf,name:f.name.replace(/\.[^.]+$/,''),bpm,peaks:peaks(buf),a:a0,b:b0,aAuto:true,bAuto:true,off:a0,_tail:null,_head:null,video:/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(f.name)});
+    const bpm=detect(buf),[a0,b0]=audible(buf);Object.assign(d,{orig:null,sp:1,obpm:null,buf,name:f.name.replace(/\.[^.]+$/,''),bpm,peaks:peaks(buf),a:a0,b:b0,aAuto:true,bAuto:true,off:a0,_tail:null,_head:null,video:/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(f.name)});
     userSel=false;bOff=0;gAuto=true;UND.length=0;RED.length=0;undoUi();say(`Deck ${'AB'[d.i]}: ${Math.round(bpm)} BPM erkannt. Falsch? Mit ½ oder ×2 korrigieren.`);
   }catch(e){say(/^video\//.test(f.type)?'Aus diesem Video ließ sich der Ton nicht lesen. Probier ein MP4-Video oder speichere den Ton als MP3/M4A.':'Diese Datei ließ sich nicht lesen. Probier MP3, M4A, WAV oder ein MP4-Video.')}
   replan();ui();
@@ -640,8 +647,8 @@ function demo(){
         T.tone(t0,b*1.8,38,.5,[1,.15]);T.tone(t0+10*s,b*1.2,38,.45,[1,.15])}
       T.tone(t0,b*3.8,50,.08,[1,.5,.3]);
       for(let k=0;k<8;k++){const i=mel[(bar%2)*8+k];if(i>=0)T.tone(t0+k*2*s,s*1.6,H[i],full?.13:.11,[1,.7,.45,.3,.2,.1])}}});
-    Object.assign(D[0],{buf:pop,name:'Pop-Demo 120 BPM',bpm:120,peaks:peaks(pop),a:0,b:audible(pop)[1],aAuto:true,bAuto:true,off:0,video:false,_tail:null,_head:null});
-    Object.assign(D[1],{buf:rap,name:'Rap-Demo 90 BPM',bpm:90,peaks:peaks(rap),a:0,b:audible(rap)[1],aAuto:true,bAuto:true,off:0,video:false,_tail:null,_head:null});
+    Object.assign(D[0],{orig:null,sp:1,obpm:null,buf:pop,name:'Pop-Demo 120 BPM',bpm:120,peaks:peaks(pop),a:0,b:audible(pop)[1],aAuto:true,bAuto:true,off:0,video:false,_tail:null,_head:null});
+    Object.assign(D[1],{orig:null,sp:1,obpm:null,buf:rap,name:'Rap-Demo 90 BPM',bpm:90,peaks:peaks(rap),a:0,b:audible(rap)[1],aAuto:true,bAuto:true,off:0,video:false,_tail:null,_head:null});
     userSel=false;bOff=0;gAuto=true;UND.length=0;RED.length=0;undoUi();say('');replan();ui();
   },30);
 }
@@ -705,9 +712,9 @@ for(const d of D){
   $('.rb',d.el).oninput=e=>{if(d.buf)setB(+e.target.value*d.buf.duration)};
   $('.sa',d.el).onclick=()=>{if(d.buf)setA(ctx?dpos(d):d.off)};
   $('.sb',d.el).onclick=()=>{if(d.buf)setB(ctx?dpos(d):d.off)};
-  const bi=$('.bpm input',d.el);bi.onchange=()=>{pushU();const v=+bi.value;if(v>=40&&v<=250)d.bpm=v;replan();ui()};
-  $('.half',d.el).onclick=()=>{if(d.bpm){pushU();d.bpm/=2;replan();ui()}};
-  $('.dbl',d.el).onclick=()=>{if(d.bpm){pushU();d.bpm*=2;replan();ui()}};
+  const bi=$('.bpm input',d.el);bi.onchange=()=>{pushU();const v=+bi.value;if(v>=40&&v<=250){d.bpm=v;d.obpm=v/(d.sp||1)}replan();ui();renderVol()};
+  $('.half',d.el).onclick=()=>{if(d.bpm){pushU();d.bpm/=2;if(d.obpm)d.obpm/=2;replan();ui()}};
+  $('.dbl',d.el).onclick=()=>{if(d.bpm){pushU();d.bpm*=2;if(d.obpm)d.obpm*=2;replan();ui()}};
 }
 document.querySelector('.fxp').onclick=e=>{const b=e.target.closest('.fx');if(!b||b.disabled)return;pushU();const id=b.dataset.id;userSel=true;
   if(SEL.has(id))SEL.delete(id);else{SEL.add(id);if(id==='roll')SEL.delete('brake');if(id==='brake')SEL.delete('roll')}
@@ -742,17 +749,41 @@ function fadeOpts(w){const pb=PL?(w==='a'?PL.pbA:PL.pbB):.5;return[['hart',0],['
 async function addLayer(f){init();if(!f||busy)return;const id=['C','D'].find(i=>!LAY.some(l=>l.id===i));if(!id){say('Höchstens 2 Zusatzspuren.');return}
   say(`Lade „${f.name}“…`);await tick();
   try{const ab=await f.arrayBuffer(),buf=await new Promise((res,rej)=>{const pr=ctx.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)}),[a0,b0]=audible(buf),len=Math.min(b0-a0,30);
-    pushU();LAY.push({id,name:f.name.replace(/\.[^.]+$/,''),buf,off:a0,len,at:PL?-Math.min(len,8):-8,vol:.8,fade:.3});say('');renderVol();drawTL();autoHear()}
+    pushU();LAY.push({id,bpm:detect(buf),name:f.name.replace(/\.[^.]+$/,''),buf,off:a0,len,at:PL?-Math.min(len,8):-8,vol:.8,fade:.3});say('');renderVol();drawTL();autoHear()}
   catch(e){say('Diese Datei ließ sich nicht lesen.')}}
+const TR_={A:()=>D[0],B:()=>D[1]};
+function trk(id){return TR_[id]?TR_[id]():LAY.find(l=>l.id===id)}
+function spOf(id){const t=trk(id);return t?(t.spPend??t.sp??1):1}
 function renderVol(){const fo=w=>fadeOpts(w).map(([l,v])=>`<button class="chip" data-f="${w}" data-v="${v}" aria-pressed="${Math.abs(FADE[w]-v)<.02}">${l}</button>`).join('');
-  $('#gV').innerHTML=`<div class="vrow"><b class="va">A</b><input type="range" min="0" max="150" step="1" value="${Math.round(VOL.a*100)}" data-vk="a" aria-label="Lautstärke A"><output>${Math.round(VOL.a*100)} %</output><span class="lbl">ausblenden</span>${fo('a')}</div>
-  <div class="vrow"><b class="vb">B</b><input type="range" min="0" max="150" step="1" value="${Math.round(VOL.b*100)}" data-vk="b" aria-label="Lautstärke B"><output>${Math.round(VOL.b*100)} %</output><span class="lbl">einblenden</span>${fo('b')}</div>
-  <div class="vrow"><b class="vf">FX</b><input type="range" min="0" max="150" step="1" value="${Math.round(VOL.fx*100)}" data-vk="fx" aria-label="Lautstärke Effekte"><output>${Math.round(VOL.fx*100)} %</output></div>`+LAY.map(Lr=>`<div class="vrow"><b style="color:${LCOL[Lr.id]}">${Lr.id}</b><input type="range" min="0" max="150" step="1" value="${Math.round(Lr.vol*100)}" data-lk="${Lr.id}" aria-label="Lautstärke ${Lr.id}"><output>${Math.round(Lr.vol*100)} %</output><span class="lbl">blenden</span>${[['hart',.006],['kurz',.3],['mittel',1.5],['lang',4]].map(([l,v])=>`<button class="chip" data-lf="${Lr.id}" data-v="${v}" aria-pressed="${Math.abs(Lr.fade-v)<.01}">${l}</button>`).join('')}<button class="chip" data-lpos="${Lr.id}" data-w="A">unter A</button><button class="chip" data-lpos="${Lr.id}" data-w="B">unter B</button><button class="chip" data-ldel="${Lr.id}" aria-label="Spur ${Lr.id} entfernen">✕</button></div>`).join('')}
+  const tempo=(id,sync)=>{const r=spOf(id);return `<span class="vg"><span class="lbl">Tempo</span><button class="tb" data-sp="${id}" data-d="-1" aria-label="${id} langsamer">−</button><output class="spv${Math.abs(r-1)>.001?' on':''}" id="spv${id}">${Math.round(r*1000)/10} %</output><button class="tb" data-sp="${id}" data-d="1" aria-label="${id} schneller">+</button><button class="chip" data-sp0="${id}" aria-label="${id} Originaltempo">↺</button>${sync.map(t=>`<button class="chip" data-sync="${id}" data-to="${t}">= ${t}</button>`).join('')}</span>`};
+  const vol=(key,val,attr,lab)=>`<span class="vg"><span class="lbl">Laut</span><input type="range" min="0" max="150" step="1" value="${Math.round(val*100)}" ${attr}="${key}" aria-label="Lautstärke ${lab}"><output>${Math.round(val*100)} %</output></span>`;
+  const bpm=id=>{const t=trk(id);return t&&t.bpm?`<span class="lbl">${Math.round(t.bpm)} BPM</span>`:''};
+  $('#gV').innerHTML=`<div class="vrow"><b class="va">A</b>${bpm('A')}${tempo('A',['B'])}${vol('a',VOL.a,'data-vk','A')}<span class="vg"><span class="lbl">aus</span>${fo('a')}</span></div>
+  <div class="vrow"><b class="vb">B</b>${bpm('B')}${tempo('B',['A'])}${vol('b',VOL.b,'data-vk','B')}<span class="vg"><span class="lbl">ein</span>${fo('b')}</span></div>`
+  +LAY.map(Lr=>`<div class="vrow"><b style="color:${LCOL[Lr.id]}">${Lr.id}</b>${bpm(Lr.id)}${tempo(Lr.id,['A','B'])}${vol(Lr.id,Lr.vol,'data-lk',Lr.id)}<span class="vg"><span class="lbl">blenden</span>${[['hart',.006],['kurz',.3],['mittel',1.5],['lang',4]].map(([l,v])=>`<button class="chip" data-lf="${Lr.id}" data-v="${v}" aria-pressed="${Math.abs(Lr.fade-v)<.01}">${l}</button>`).join('')}</span><span class="vg"><button class="chip" data-lpos="${Lr.id}" data-w="A">unter A</button><button class="chip" data-lpos="${Lr.id}" data-w="B">unter B</button><button class="chip" data-ldel="${Lr.id}" aria-label="Spur ${Lr.id} entfernen">✕</button></span></div>`).join('')
+  +`<div class="vrow" style="border:0"><b class="vf">FX</b>${vol('fx',VOL.fx,'data-vk','Effekte')}<span class="lbl">Tempo ändert auch die Tonhöhe – wie am Plattenspieler.</span></div>`}
+/* Tempo: Spur neu berechnen (schneller/langsamer), alle Zeiten mitskalieren */
+async function resampleBuf(buf,r){const n=Math.max(1,Math.ceil(buf.length/r)),oc=new OAC(buf.numberOfChannels,n,buf.sampleRate),s=oc.createBufferSource();s.buffer=buf;s.playbackRate.value=r;s.connect(oc.destination);s.start(0);return await oc.startRendering()}
+async function applySp(id,r,quiet){const t=trk(id);if(!t)return;r=Math.max(.5,Math.min(2,Math.round(r*1000)/1000));const old=t.sp||1;delete t.spPend;if(Math.abs(old-r)<1e-4){if(!quiet)renderVol();return}
+  if(!t.orig){t.orig=t.buf;if(t.obpm==null)t.obpm=(t.bpm||detect(t.buf))/old}
+  const nb=Math.abs(r-1)<1e-4?t.orig:await resampleBuf(t.orig,r),k=old/r;
+  if(TR_[id]){if(t.playing)dstop(t);t.buf=nb;t.a*=k;t.b=Math.min(nb.duration,t.b*k);t.off=Math.min(nb.duration,t.off*k);t.peaks=peaks(nb);t._tail=t._head=null}
+  else{t.buf=nb;t.off*=k;t.len*=k}
+  t.sp=r;t.bpm=t.obpm*r;t._gm=0;if(!quiet){replan();renderVol();drawTL();ui();autoHear()}}
+const spT={};
+function nudgeSp(id,step){const t=trk(id);if(!t||!t.buf)return;if(spT[id]==null)pushU();const r=Math.max(.5,Math.min(2,Math.round((spOf(id)+step)*1000)/1000));t.spPend=r;const o=$('#spv'+id);if(o){o.textContent=Math.round(r*1000)/10+' %';o.classList.toggle('on',Math.abs(r-1)>.001)}
+  clearTimeout(spT[id]);spT[id]=setTimeout(()=>{spT[id]=null;applySp(id,t.spPend??r)},380)}
+function syncSp(id,to){const t=trk(id),g=trk(to);if(!t||!g||!t.buf||!g.bpm)return;const base=t.obpm??((t.bpm||detect(t.buf))/(t.sp||1));if(t.obpm==null)t.obpm=base;
+  const r0=g.bpm/base,r=[r0,r0*2,r0/2].filter(x=>x>=.5&&x<=2).sort((x,y)=>Math.abs(Math.log(x))-Math.abs(Math.log(y)))[0]||1;pushU();applySp(id,r)}
 function renderSnap(){$('#snap').innerHTML=`<button class="chip" aria-label="Einrasten">Raster: ${({off:'frei',beat:'Schlag',bar:'Takt'})[SNAP]}</button>`}
 $('#lfile').onchange=e=>{addLayer(e.target.files[0]);e.target.value=''};
 renderVol();
 $('#gV').addEventListener('input',e=>{const rl=e.target.closest('input[data-lk]');if(rl){const Lr=LAY.find(l=>l.id===rl.dataset.lk);if(Lr){Lr.vol=+rl.value/100;rl.nextElementSibling.textContent=rl.value+' %';drawTL()}return}const r=e.target.closest('input[data-vk]');if(!r)return;VOL[r.dataset.vk]=+r.value/100;r.nextElementSibling.textContent=r.value+' %';drawTL()});
 $('#gV').addEventListener('change',()=>autoHear());
+{let rep=null,del=null;const stopRep=()=>{clearTimeout(del);clearInterval(rep);del=rep=null};
+ $('#gV').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-sp]');if(!b)return;e.preventDefault();const id=b.dataset.sp,st=+b.dataset.d*.01;nudgeSp(id,st);stopRep();del=setTimeout(()=>{rep=setInterval(()=>nudgeSp(id,st),110)},420)});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>$('#gV').addEventListener(ev,stopRep));}
+$('#gV').addEventListener('click',e=>{const z=e.target.closest('button[data-sp0]');if(z){pushU();applySp(z.dataset.sp0,1);return}const y=e.target.closest('button[data-sync]');if(y)syncSp(y.dataset.sync,y.dataset.to)});
 $('#gV').addEventListener('pointerdown',e=>{if(e.target.closest('input[data-vk],input[data-lk]'))pushU()});
 $('#gV').addEventListener('click',e=>{const b=e.target.closest('button[data-lf],button[data-lpos],button[data-ldel]');if(!b)return;pushU();const id=b.dataset.lf||b.dataset.lpos||b.dataset.ldel,Lr=LAY.find(l=>l.id===id);if(!Lr)return;
   if(b.dataset.lf)Lr.fade=+b.dataset.v;else if(b.dataset.ldel){LAYBIN[Lr.id]=Lr;LAY=LAY.filter(l=>l!==Lr)}else if(PL){const G=layout(PL,SEL).TB;Lr.at=b.dataset.w==='A'?-Math.min(Lr.len,PL.aEnd-PL.A.a):Math.max(0,G)}renderVol();drawTL();autoHear()});
@@ -767,9 +798,9 @@ $('#btl').onclick=e=>{const b=e.target.closest('button');if(!b)return;pushU();bt
 $('#bto').onclick=e=>{const b=e.target.closest('button');if(!b)return;pushU();if(b.dataset.bo==='808')bt808=!bt808;else btFill=!btFill;renderPads();autoHear()};
 $('#elen').onclick=e=>{const b=e.target.closest('button');if(!b)return;pushU();effLen=+b.dataset.v;renderPads();drawTL();autoHear()};
 const UND=[],RED=[];
-function stSnap(){return JSON.stringify({sel:[...SEL],cl:CL,ga:gAuto,bo:bOff,vol:VOL,fade:FADE,el:effLen,ss:scSrc,sl:scLen,ly:LAY.map(l=>({id:l.id,at:l.at,off:l.off,len:l.len,vol:l.vol,fade:l.fade})),bt:[btTempo,btBars,bt808,btFill],us:userSel,d:D.map(d=>[d.a,d.b,d.aAuto,d.bAuto,d.bpm])})}
+function stSnap(){return JSON.stringify({sel:[...SEL],cl:CL,ga:gAuto,bo:bOff,vol:VOL,fade:FADE,el:effLen,ss:scSrc,sl:scLen,ly:LAY.map(l=>({id:l.id,at:l.at,off:l.off,len:l.len,vol:l.vol,fade:l.fade,sp:l.sp||1})),sp:[D[0].sp||1,D[1].sp||1],bt:[btTempo,btBars,bt808,btFill],us:userSel,d:D.map(d=>[d.a,d.b,d.aAuto,d.bAuto,d.bpm])})}
 function pushU(){if(!D[0].buf&&!D[1].buf)return;const c=stSnap();if(UND[UND.length-1]!==c){UND.push(c);if(UND.length>100)UND.shift()}RED.length=0;undoUi()}
-function stLoad(j){const o=JSON.parse(j);SEL=new Set(o.sel);CL=o.cl;gAuto=o.ga;bOff=o.bo;VOL=o.vol;FADE=o.fade;effLen=o.el;scSrc=o.ss;scLen=o.sl;if(o.bt)[btTempo,btBars,bt808,btFill]=o.bt;if(o.ly){for(const x of o.ly)if(!LAY.some(l=>l.id===x.id)&&LAYBIN[x.id])LAY.push(LAYBIN[x.id]);LAY=LAY.filter(l=>{const k=o.ly.some(x=>x.id===l.id);if(!k)LAYBIN[l.id]=l;return k});LAY.sort((a,b)=>a.id<b.id?-1:1);for(const x of o.ly){const l=LAY.find(q=>q.id===x.id);if(l)Object.assign(l,x)}}userSel=o.us;
+async function stLoad(j){const o=JSON.parse(j);if(o.sp){for(const [i,id] of [[0,'A'],[1,'B']])if(D[i].buf&&Math.abs((D[i].sp||1)-o.sp[i])>1e-4)await applySp(id,o.sp[i],true)}if(o.ly)for(const x of o.ly){const l=LAY.find(q=>q.id===x.id)||LAYBIN[x.id];if(l&&Math.abs((l.sp||1)-(x.sp||1))>1e-4){const keep=LAY;if(!LAY.includes(l))LAY=[...LAY,l];await applySp(x.id,x.sp||1,true);LAY=keep}}SEL=new Set(o.sel);CL=o.cl;gAuto=o.ga;bOff=o.bo;VOL=o.vol;FADE=o.fade;effLen=o.el;scSrc=o.ss;scLen=o.sl;if(o.bt)[btTempo,btBars,bt808,btFill]=o.bt;if(o.ly){for(const x of o.ly)if(!LAY.some(l=>l.id===x.id)&&LAYBIN[x.id])LAY.push(LAYBIN[x.id]);LAY=LAY.filter(l=>{const k=o.ly.some(x=>x.id===l.id);if(!k)LAYBIN[l.id]=l;return k});LAY.sort((a,b)=>a.id<b.id?-1:1);for(const x of o.ly){const l=LAY.find(q=>q.id===x.id);if(l)Object.assign(l,x)}}userSel=o.us;
   o.d.forEach((v,i)=>{const d=D[i];if(!d.buf)return;[d.a,d.b,d.aAuto,d.bAuto,d.bpm]=v;if(!d.playing)d.off=d.a});renderPads();renderVol();replan();ui();autoHear()}
 function undo(){const c=stSnap();while(UND.length&&UND[UND.length-1]===c)UND.pop();if(!UND.length)return undoUi();RED.push(c);stLoad(UND.pop());undoUi()}
 function redo(){if(!RED.length)return;UND.push(stSnap());stLoad(RED.pop());undoUi()}
