@@ -151,10 +151,10 @@ const EL=[
   ['teaser','B-Teaser','Der Anfang von B stottert einen Takt lang vorab.','X'],
   ['backspin','Backspin','B wird kurz rückwärts angedreht, dann startet es.','X'],
   ['swell','Reverse-Swell','Der erste Schlag von B rückwärts – schwillt in den Einstieg.','X'],
-  ['sc_troll','Transformer-Roll ★','Old-School-Klassiker: Transformer, Takt für Takt schneller (4 Takte).','S'],
-  ['sc_fcombo','Flare-Combo ★','Turntablism-Kombi: Orbit, Flare, Crab, Tear (4 Takte).','S'],
-  ['sc_juggle','Beat-Juggle ★','Hip-Hop-Klassiker: der erste Schlag wird gedoppelt und zurückgedreht (4 Takte).','S'],
-  ['sc_bspin','Backspin-Loop ★','Wie Grandmaster Flash: Break spielen, zurückdrehen, nochmal (4 Takte).','S'],
+  ['sc_troll','Transformer-Roll ★','Old-School-Klassiker: Transformer, Takt für Takt schneller (2 Takte).','S'],
+  ['sc_fcombo','Flare-Combo ★','Turntablism-Kombi: Orbit, Flare, Crab, Tear (2 Takte).','S'],
+  ['sc_juggle','Beat-Juggle ★','Hip-Hop-Klassiker: der erste Schlag wird gedoppelt und zurückgedreht (3 Takte).','S'],
+  ['sc_bspin','Backspin-Loop ★','Wie Grandmaster Flash: Break spielen, zurückdrehen, nochmal (3 Takte).','S'],
   ['sc_baby','Baby','Vor und zurück – der Klassiker.','S'],
   ['sc_release','Release','Vorwärts hörbar, zurück stumm.','S'],
   ['sc_scrib','Scribble','Angespannte Hand – schnelles Zittern.','S'],
@@ -209,10 +209,10 @@ const SCRP={sc_baby:[['F',.5,ON],['B',.5,ON]],sc_release:[['F',.5,ON],['B',.5,[]
 Object.assign(SCRP,{sc__t16:[['F',.5,[[0,.06],[.125,.185],[.25,.31],[.375,.435],[.5,.56],[.625,.685],[.75,.81],[.875,.935]]],['B',.5,[[0,.06],[.125,.185],[.25,.31],[.375,.435],[.5,.56],[.625,.685],[.75,.81],[.875,.935]]]],
   sc__t32:[['F',.5,Array.from({length:16},(_,i)=>[i/16,i/16+.035])],['B',.5,Array.from({length:16},(_,i)=>[i/16,i/16+.035])]],
   sc__j:[['P',.75,ON],['R',.25,ON]],sc__p:[['P',1,ON]],sc__jh:[['P',.375,ON],['R',.125,ON],['P',.375,ON],['R',.125,ON]],sc__rw:[['R',1,ON]],sc__pr:[['P',.5,ON],['R',.5,ON]]});
-const ROUT={sc_troll:[['sc_baby','sc_baby','sc_release','sc_baby'],['sc_trans','sc_trans','sc_trans','sc_trans'],['sc__t16','sc__t16','sc__t16','sc__t16'],['sc__t32','sc__t32','sc_crab','sc_release']],
-  sc_fcombo:[['sc_orbit','sc_orbit','sc_orbit','sc_orbit'],['sc_flare1','sc_flare1','sc_flare3','sc_flare3'],['sc_crab','sc_crab','sc_orbit','sc_flare3'],['sc_tear','sc_tear3','sc_chirp','sc_release']],
-  sc_juggle:[['sc__j','sc__j','sc__p','sc__j'],['sc__jh','sc__jh','sc__p','sc__j'],['sc__j','sc__j','sc__p','sc__j'],['sc__p','sc__p','sc__p','sc__rw']],
-  sc_bspin:[['sc__p','sc__p','sc__p','sc__rw'],['sc__p','sc__p','sc__pr','sc__rw'],['sc__p','sc__p','sc__p','sc__rw'],['sc__pr','sc__pr','sc__jh','sc__rw']]};
+const ROUT={sc_troll:[['sc_baby','sc_trans','sc_trans','sc__t16'],['sc__t16','sc__t32','sc_crab','sc_release']],
+  sc_fcombo:[['sc_orbit','sc_orbit','sc_flare1','sc_flare3'],['sc_crab','sc_flare3','sc_tear','sc_release']],
+  sc_juggle:[['sc__j','sc__j','sc__p','sc__j'],['sc__jh','sc__jh','sc__p','sc__j'],['sc__p','sc__p','sc__p','sc__rw']],
+  sc_bspin:[['sc__p','sc__p','sc__p','sc__rw'],['sc__p','sc__p','sc__pr','sc__rw'],['sc__pr','sc__pr','sc__jh','sc__rw']]};
 for(const k of Object.keys(ROUT))SCRP[k]=SCRP.sc_baby;
 const SFILL={sc_baby:'sc_zigzag',sc_release:'sc_chirp',sc_scrib:'sc_tear',sc_tear:'sc_crab',sc_tear3:'sc_flare1',sc_chirp:'sc_orbit',sc_trans:'sc_crab',sc_flare1:'sc_flare3',sc_orbit:'sc_autobahn',sc_flare3:'sc_trans',
   sc_crab:'sc_trans',sc_twiddle:'sc_crab',sc_hydro:'sc_stab',sc_drag:'sc_lazer',sc_stab:'sc_zigzag',sc_lazer:'sc_chirp',sc_boomer:'sc_orbit',sc_autobahn:'sc_crab',sc_prism:'sc_flare3',sc_zigzag:'sc_crab',sc_euro:'sc_trans'};
@@ -250,7 +250,7 @@ function scratchData(sr,src,ssr,D,pb,base,seed){
 const GORD=['rewind','aloop','fill','downlift','siren','laser','claps','kicks',...Object.keys(BT),...Object.keys(SCRP),'teaser','backspin','swell'];const NL=3;let CL={},gAuto=true;
 const GLEN={rewind:p=>p.pbA,echo:p=>4*p.pbA,aloop:p=>4*p.pbA,fill:p=>4*p.pbA,downlift:p=>2*p.pbA,siren:p=>4*p.pbB,laser:p=>4*p.pbB,claps:p=>4*p.pbB,kicks:p=>4*p.pbB,teaser:p=>4*p.pbB,backspin:p=>p.pbB,swell:p=>p.pbB,silence:p=>4*p.pbB,pause:p=>.5*p.pbB};
 try{const o=JSON.parse(localStorage.getItem('djmix-open2')||'null');if(o)OPEN=Object.assign(OPEN,o)}catch(_){}
-let LAY=[],LAYBIN={},btTempo='AB',btBars=2,bt808=true,btFill=true,VOL={a:1,b:1,fx:1},FADE={a:0,b:0},ZOOM=null,SNAP='off',bOff=0,ED=null,scSrc='B',scLen=4,OPEN={A:false,X:true,B:false},TLX=null,TD=null,effLen=2,arT=0,ctx=null,master=null,PL=null,MIX=null,SEL=new Set(),userSel=false,busy=false,rpT=0,frame=0,col=['#f2452f','#2b3fd6'],ink='#12131a',lameP=null,FILE=null;
+let LAY=[],LAYBIN={},btTempo='AB',btBars=2,bt808=true,btFill=true,VOL={a:1,b:1,fx:1},FADE={a:0,b:0},ZOOM=null,SNAP='off',bOff=0,ED=null,scSrc='B',scLen=6,OPEN={A:false,X:true,B:false},TLX=null,TD=null,effLen=2,arT=0,ctx=null,master=null,PL=null,MIX=null,SEL=new Set(),userSel=false,busy=false,rpT=0,frame=0,col=['#f2452f','#2b3fd6'],ink='#12131a',lameP=null,FILE=null;
 const MP={src:null,playing:false,t0:0,off:0};
 const D=[0,1].map(i=>({i,el:$('#d'+i),buf:null,name:'',video:false,bpm:0,a:0,b:0,aAuto:true,bAuto:true,peaks:null,src:null,playing:false,t0:0,off:0,_tail:null,_head:null}));
 const say=m=>{$('#st').textContent=m};
@@ -373,7 +373,7 @@ function suggest(p){const s=new Set(['crash']);
   if(p.dev<=.06)s.add('filter');else if(p.dev<=.16){s.add('filter');s.add('echo')}else{s.add('roll');s.add('riser');s.add('sub')}
   return s}
 function btTempoAt(p,u){const a=p.A.bpm,b=p.B.bpm;return btTempo==='A'?a:btTempo==='B'?b:a+(b-a)*u}
-function clipLen(p,k){if(k.startsWith('sc_'))return (ROUT[k]?16:scLen)*p.pbB;if(k.startsWith('bt_'))return btBars*4*60/btTempoAt(p,.5);return GLEN[k](p)}
+function clipLen(p,k){if(k.startsWith('sc_'))return (ROUT[k]?ROUT[k].length*4:scLen)*p.pbB;if(k.startsWith('bt_'))return btBars*4*60/btTempoAt(p,.5);return GLEN[k](p)}
 function placeClip(p,k){const ends=Array(NL).fill(0);for(const [id,c] of Object.entries(CL))if(id!==k)ends[c.lane]=Math.max(ends[c.lane],c.start+c.len);let ln=0;for(let i=1;i<NL;i++)if(ends[i]<ends[ln])ln=i;CL[k]={lane:ln,start:ends[ln],len:clipLen(p,k)}}
 function layout(p,sel){const g=[];let mx=0;
   for(const k of GORD)if(sel.has(k)){if(!CL[k])placeClip(p,k);const c=CL[k];g.push([k,c.start,c.start+c.len,c.lane]);mx=Math.max(mx,c.start+c.len)}
@@ -383,7 +383,7 @@ function replan(){clearTimeout(rpT);rpT=setTimeout(()=>{try{PL=makePlan()}catch(
 function renderPads(){
   for(const g of ['A','X','S','T','B']){const n=EL.filter(e=>e[3]===g&&SEL.has(e[0])).length;$('#n'+g).textContent=n?String(n):'';const det=$(`details[data-g=${g}]`);if(det&&!det.dataset.init){det.open=!!OPEN[g];det.dataset.init=1}}
   $('#ssrc').innerHTML=[['B','B'],['A','A'],['V','Ahh']].map(([v,l])=>`<button class="chip" data-sv="${v}" aria-pressed="${v===scSrc}">${l}</button>`).join('');
-  $('#slen').innerHTML=[2,4,8,16].map(v=>`<button class="chip" data-sl="${v}" aria-pressed="${v===scLen}">${v}</button>`).join('');
+  $('#slen').innerHTML=[4,6,8,12].map(v=>`<button class="chip" data-sl="${v}" aria-pressed="${v===scLen}">${v}</button>`).join('');
   $('#btt').innerHTML=[['A','A'],['B','B'],['AB','A→B']].map(([v,l])=>`<button class="chip" data-bt="${v}" aria-pressed="${v===btTempo}">${l}</button>`).join('');
   $('#btl').innerHTML=[1,2,4,8].map(v=>`<button class="chip" data-bl="${v}" aria-pressed="${v===btBars}">${v}T</button>`).join('');
   $('#bto').innerHTML=`<button class="chip" data-bo="808" aria-pressed="${bt808}">808</button><button class="chip" data-bo="fill" aria-pressed="${btFill}">Fill</button>`;
